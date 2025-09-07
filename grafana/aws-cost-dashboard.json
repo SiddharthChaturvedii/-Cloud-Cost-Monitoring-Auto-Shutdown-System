@@ -1,0 +1,81 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Estimated Charges (USD)",
+      "datasource": "CloudWatch",
+      "targets": [
+        {
+          "namespace": "AWS/Billing",
+          "metricName": "EstimatedCharges",
+          "region": "us-east-1",
+          "dimensions": {
+            "Currency": "USD"
+          },
+          "stat": "Maximum"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "EC2 CPUUtilization",
+      "datasource": "CloudWatch",
+      "targets": [
+        {
+          "namespace": "AWS/EC2",
+          "metricName": "CPUUtilization",
+          "stat": "Average",
+          "period": 300,
+          "dimensions": {
+            "AutoScalingGroupName": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "RDS DatabaseConnections",
+      "datasource": "CloudWatch",
+      "targets": [
+        {
+          "namespace": "AWS/RDS",
+          "metricName": "DatabaseConnections",
+          "stat": "Average",
+          "period": 300,
+          "dimensions": {}
+        }
+      ]
+    }
+  ],
+  "refresh": "5m",
+  "schemaVersion": 36,
+  "style": "dark",
+  "tags": [
+    "aws",
+    "cost"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "title": "AWS Cost & Utilization",
+  "version": 1
+}
