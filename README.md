@@ -1,4 +1,3 @@
-text
 # ☁️ Cloud Cost Monitoring & Auto‑Shutdown System
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://example.com/build)
