@@ -16,6 +16,8 @@ An end‑to‑end reference implementation to **detect and shut down unused AWS 
 
 The system uses a combination of serverless functions, infrastructure-as-code, and configuration management to create a robust and automated cost-saving pipeline.
 
+
+
 ```mermaid
 graph TD
     subgraph "CI/CD Pipeline"
