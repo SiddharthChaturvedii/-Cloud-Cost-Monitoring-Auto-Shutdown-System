@@ -1,3 +1,4 @@
+text
 # ☁️ Cloud Cost Monitoring & Auto‑Shutdown System
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://example.com/build)
@@ -16,44 +17,52 @@ An end‑to‑end reference implementation to **detect and shut down unused AWS 
 
 The system uses a combination of serverless functions, infrastructure-as-code, and configuration management to create a robust and automated cost-saving pipeline.
 
-
-
-```mermaid
 graph TD
-    subgraph "CI/CD Pipeline"
-        Jenkins[🤖 Jenkins]
-    end
+subgraph "CI/CD Pipeline"
+Jenkins["🤖 Jenkins"]
+end
 
-    subgraph "Provisioning & Configuration"
-        Terraform[🏗️ Terraform]
-        Ansible[⚙️ Ansible]
-    end
+text
+subgraph "Provisioning & Configuration"
+    Terraform["🏗️ Terraform"]
+    Ansible["⚙️ Ansible"]
+end
 
-    subgraph "AWS Environment"
-        EventBridge[⏰ EventBridge (Scheduler)]
-        Lambda[λ Lambda (Python)]
-        SNS[📧 SNS (Notifications)]
-        Grafana[📊 Grafana on EC2]
-    end
+subgraph "AWS Environment"
+    EventBridge["⏰ EventBridge Scheduler"]
+    Lambda["λ Lambda Python"]
+    SNS["📧 SNS Notifications"]
+    Grafana["📊 Grafana on EC2"]
+end
 
-    subgraph "Target AWS Resources"
-        EC2[💻 EC2 Instances]
-        RDS[🗃️ RDS Instances]
-        EBS[💾 EBS Volumes]
-        EIP[📍 Elastic IPs]
-        S3[🪣 S3 Buckets]
-    end
+subgraph "Target AWS Resources"
+    EC2["💻 EC2 Instances"]
+    RDS["🗃️ RDS Instances"]
+    EBS["💾 EBS Volumes"]
+    EIP["📍 Elastic IPs"]
+    S3["🪣 S3 Buckets"]
+end
 
-    Jenkins --> Terraform & Ansible
+Jenkins --> Terraform
+Jenkins --> Ansible
 
-    Terraform -- Provisions --> EventBridge & Lambda & SNS & Grafana
-    Ansible -- Configures --> Grafana
+Terraform --> EventBridge
+Terraform --> Lambda
+Terraform --> SNS
+Terraform --> Grafana
 
-    EventBridge -- Triggers Nightly --> Lambda
-    Lambda -- Scans & Acts On --> EC2 & RDS & EBS & EIP & S3
-    Lambda -- Sends Report --> SNS
-    Grafana -- Monitors Costs & Usage --> EC2 & RDS
-```
+Ansible --> Grafana
+
+EventBridge --> Lambda
+Lambda --> EC2
+Lambda --> RDS
+Lambda --> EBS
+Lambda --> EIP
+Lambda --> S3
+Lambda --> SNS
+Grafana --> EC2
+Grafana --> RDS
+text
 
 ---
 
@@ -87,7 +96,7 @@ Follow these steps to get the system up and running in your AWS account.
 
 4.  **Deploy with Terraform**:
 
-    ```bash
+    ```
     cd terraform
     terraform init
     terraform apply -auto-approve
@@ -97,7 +106,7 @@ Follow these steps to get the system up and running in your AWS account.
 
 5.  **Configure Grafana with Ansible**:
 
-    ```bash
+    ```
     cd ../ansible
     # Update hosts.ini with the Grafana IP from Terraform output
     ansible-playbook -i hosts.ini site.yml
@@ -119,25 +128,25 @@ Attach the following policies to the Lambda execution role:
 - `AmazonEC2ReadOnlyAccess`
 - `AmazonRDSReadOnlyAccess`
 - Custom inline policy for actions:
-  ```json
-  {
-    "Version": "2012-10-17",
-    "Statement": [
-      {
-        "Effect": "Allow",
-        "Action": [
-          "ec2:StopInstances",
-          "rds:StopDBInstance",
-          "s3:PutLifecycleConfiguration",
-          "ec2:CreateSnapshot",
-          "ec2:DeleteVolume",
-          "ec2:ReleaseAddress"
-        ],
-        "Resource": "*"
-      }
-    ]
-  }
-  ```
+{
+"Version": "2012-10-17",
+"Statement": [
+{
+"Effect": "Allow",
+"Action": [
+"ec2:StopInstances",
+"rds:StopDBInstance",
+"s3:PutLifecycleConfiguration",
+"ec2:CreateSnapshot",
+"ec2:DeleteVolume",
+"ec2:ReleaseAddress"
+],
+"Resource": "*"
+}
+]
+}
+
+text
 - For the Grafana EC2 instance profile: `CloudWatchReadOnlyAccess` and permissions for `AWS/Billing` metrics.
 
 ---
@@ -154,14 +163,14 @@ Attach the following policies to the Lambda execution role:
 
 ## 📂 Repo Layout
 
-```
 .
-├── terraform/        # Infra-as-code for Lambda, roles, schedule, Grafana EC2
-├── lambda/           # Python code for auto-shutdown logic
-├── ansible/          # Grafana install + dashboard configuration
-├── grafana/          # Dashboard JSON definition
-└── .jenkins/         # Jenkinsfile for CI/CD pipeline
-```
+├── terraform/ # Infra-as-code for Lambda, roles, schedule, Grafana EC2
+├── lambda/ # Python code for auto-shutdown logic
+├── ansible/ # Grafana install + dashboard configuration
+├── grafana/ # Dashboard JSON definition
+└── .jenkins/ # Jenkinsfile for CI/CD pipeline
+
+text
 
 ---
 
@@ -169,10 +178,10 @@ Attach the following policies to the Lambda execution role:
 
 To tear down all resources created by this project, run:
 
-```bash
 cd terraform
 terraform destroy -auto-approve
-```
+
+text
 
 ## 📝 Notes
 
